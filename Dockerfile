@@ -1,9 +1,7 @@
 FROM node:20-alpine AS frontend-builder
 WORKDIR /build
-COPY frontend/package.json /build/
-RUN npm install
-COPY frontend/ /build/
-RUN npm run build
+COPY frontend/ ./
+RUN npm install && npm run build
 
 FROM node:20-alpine
 RUN apk add --no-cache tini && mkdir -p /data
