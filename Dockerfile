@@ -5,7 +5,6 @@ RUN npm install
 COPY frontend/index.html /build/
 COPY frontend/vite.config.js /build/
 COPY frontend/src/ /build/src/
-COPY frontend/public/ /build/public/
 RUN npm run build
 
 FROM node:20-alpine
